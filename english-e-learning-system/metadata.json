@@ -1,0 +1,6 @@
+{
+  "name": "English E-Learning System",
+  "description": "Hệ thống E-Learning dạy và học tiếng Anh với các cấp độ CEFR, IELTS, quản lý khóa học và dashboard đa phân quyền (Admin, Teacher, Student).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

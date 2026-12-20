@@ -1,0 +1,283 @@
+// This is your Prisma schema file for the English E-Learning System
+// Graduation Thesis: XÂY DỰNG HỆ THỐNG E-LEARNING DẠY VÀ HỌC TIẾNG ANH
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum Level {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  MOCK_BANKING
+  MOCK_MOMO
+  MOCK_VNPAY
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum TransactionType {
+  PURCHASE
+  RENEWAL
+}
+
+enum QuizStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  fullName  String
+  avatar    String?
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  coursesTaught   Course[]         @relation("TeacherCourses")
+  enrollments     Enrollment[]
+  lessonProgress  LessonProgress[]
+  transactions    Transaction[]
+  createdQuizzes  Quiz[]           @relation("QuizCreator")
+  quizAttempts    QuizAttempt[]
+
+  @@map("users")
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  courses Course[]
+
+  @@map("categories")
+}
+
+model Course {
+  id          Int          @id @default(autoincrement())
+  title       String
+  slug        String       @unique
+  description String
+  price              Float        @default(0)
+  duration           String
+  accessDurationDays Int?         @default(90)
+  level              Level        @default(B1)
+  thumbnail          String
+  status             CourseStatus @default(PUBLISHED)
+  categoryId         Int
+  teacherId          Int
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  // Relations
+  category     Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  teacher      User          @relation("TeacherCourses", fields: [teacherId], references: [id], onDelete: Cascade)
+  lessons      Lesson[]
+  enrollments  Enrollment[]
+  transactions Transaction[]
+  quizzes      Quiz[]
+
+  @@map("courses")
+}
+
+model Lesson {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String   @db.Text
+  duration  String   // e.g. "15 phút"
+  videoUrl  String?
+  order     Int      @default(1)
+  courseId  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  course   Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress LessonProgress[]
+
+  @@map("lessons")
+}
+
+model Enrollment {
+  id        Int              @id @default(autoincrement())
+  userId    Int
+  courseId  Int
+  status    EnrollmentStatus @default(ACTIVE)
+  progress  Float            @default(0) // 0 - 100 percentage
+  startDate DateTime?
+  expiresAt DateTime?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  // Relations
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("enrollments")
+}
+
+model LessonProgress {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  lessonId    Int
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("lesson_progresses")
+}
+
+model Transaction {
+  id            Int               @id @default(autoincrement())
+  code          String            @unique
+  userId        Int
+  courseId      Int
+  amount        Float
+  paymentMethod PaymentMethod     @default(MOCK_BANKING)
+  status        TransactionStatus @default(PENDING)
+  type          TransactionType   @default(PURCHASE)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  // Relations
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+model Quiz {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String?    @db.Text
+  status      QuizStatus @default(DRAFT)
+  courseId    Int
+  createdById Int
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relations
+  course    Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdBy User           @relation("QuizCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  questions QuizQuestion[]
+  attempts  QuizAttempt[]
+
+  @@map("quizzes")
+}
+
+model QuizQuestion {
+  id           Int      @id @default(autoincrement())
+  quizId       Int
+  questionText String   @db.Text
+  points       Float    @default(1)
+  order        Int      @default(1)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  quiz           Quiz                @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options        QuizOption[]
+  attemptAnswers QuizAttemptAnswer[]
+
+  @@map("quiz_questions")
+}
+
+model QuizOption {
+  id         Int      @id @default(autoincrement())
+  questionId Int
+  optionText String
+  isCorrect  Boolean  @default(false)
+  order      Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  question       QuizQuestion        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  attemptAnswers QuizAttemptAnswer[]
+
+  @@map("quiz_options")
+}
+
+model QuizAttempt {
+  id           Int      @id @default(autoincrement())
+  quizId       Int
+  userId       Int
+  totalScore   Float    @default(0)
+  maxScore     Float    @default(0)
+  correctCount Int      @default(0)
+  wrongCount   Int      @default(0)
+  submittedAt  DateTime @default(now())
+
+  // Relations
+  quiz    Quiz                @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  user    User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers QuizAttemptAnswer[]
+
+  @@map("quiz_attempts")
+}
+
+model QuizAttemptAnswer {
+  id               Int     @id @default(autoincrement())
+  attemptId        Int
+  questionId       Int
+  selectedOptionId Int?
+  isCorrect        Boolean @default(false)
+  earnedPoints     Float   @default(0)
+  aiExplanation    String? @db.Text
+
+  // Relations
+  attempt        QuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question       QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOption QuizOption?  @relation(fields: [selectedOptionId], references: [id], onDelete: SetNull)
+
+  @@unique([attemptId, questionId])
+  @@map("quiz_attempt_answers")
+}

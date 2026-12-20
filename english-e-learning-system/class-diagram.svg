@@ -1,0 +1,691 @@
+<svg version="1.1" baseProfile="full" width="2477.8" height="1856.0" viewBox="0 0 2477.75 1856" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+<desc >#.interface: fill=lightblue
+#.enumeration: fill=lightgreen
+#.type: fill=lightgray
+
+[MockStore|+users: User\[\];+categories: Category\[\];+courses: Course\[\];+lessons: Lesson\[\];+enrollments: Enrollment\[\];+transactions: Transaction\[\];+quizzes: Quiz\[\];+quizQuestions: QuizQuestion\[\];+quizOptions: QuizOption\[\];+quizAttempts: QuizAttempt\[\];+quizAttemptAnswers: QuizAttemptAnswer\[\];+lessonProgresses: LessonProgress\[\]|]
+[MockStore]  - 0..* [User]
+[MockStore]  - 0..* [Category]
+[MockStore]  - 0..* [Course]
+[MockStore]  - 0..* [Lesson]
+[MockStore]  - 0..* [Enrollment]
+[MockStore]  - 0..* [Transaction]
+[MockStore]  - 0..* [Quiz]
+[MockStore]  - 0..* [QuizQuestion]
+[MockStore]  - 0..* [QuizOption]
+[MockStore]  - 0..* [QuizAttempt]
+[MockStore]  - 0..* [QuizAttemptAnswer]
+[MockStore]  - 0..* [LessonProgress]
+[&lt;interface&gt;ExplainWrongQuizAnswerInput|+quizTitle?: string;+questionText: string;+options: { optionText: string; isCorrect: boolean; }\[\];+selectedOptionText: string;+correctOptionText: string|]
+[&lt;interface&gt;User|+id: number;+email: string;+password?: string;+fullName: string;+avatar?: string;+role: Role;+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;Category|+id: number;+name: string;+slug: string;+description?: string;+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;Lesson|+id: number;+title: string;+content: string;+duration: string;+videoUrl?: string;+order: number;+courseId: number;+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;Course|+id: number;+title: string;+slug: string;+description: string;+price: number;+duration: string;+accessDurationDays?: number;+level: Level;+thumbnail: string;+status: CourseStatus;+categoryId: number;+teacherId: number;+category?: Category;+teacher?: { id: number; fullName: string; avatar?: string; email: string; };+lessons?: Lesson\[\];+_count?: { lessons?: number; enrollments?: number; };+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;Enrollment|+id: number;+userId: number;+courseId: number;+status: EnrollmentStatus;+progress: number;+startDate?: Date;+expiresAt?: Date;+isExpired?: boolean;+isLifetime?: boolean;+daysRemaining?: number;+course?: Course;+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;LessonProgress|+id: number;+userId: number;+lessonId: number;+isCompleted: boolean;+completedAt?: Date;+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;Transaction|+id: number;+code: string;+userId: number;+courseId: number;+amount: number;+paymentMethod: PaymentMethod;+status: TransactionStatus;+type?: TransactionType;+user?: User;+course?: Course;+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;QuizOption|+id: number;+questionId: number;+optionText: string;+isCorrect?: boolean;+order: number;+createdAt?: Date;+updatedAt?: Date|]
+[&lt;interface&gt;QuizQuestion|+id: number;+quizId: number;+questionText: string;+points: number;+order: number;+options?: QuizOption\[\];+createdAt?: Date;+updatedAt?: Date|]
+[&lt;interface&gt;Quiz|+id: number;+title: string;+description?: string;+status: QuizStatus;+courseId: number;+createdById: number;+course?: { id: number; title: string; level?: Level; teacherId?: number; };+createdBy?: { id: number; fullName: string; email?: string; };+questions?: QuizQuestion\[\];+questionsCount?: number;+totalPoints?: number;+myAttempt?: { id: number; quizId: number; userId: number; totalScore: number; maxScore: number; correctCount: number; wrongCount: number; totalQuestions: number; percentage: number; submittedAt: Date; };+createdAt: Date;+updatedAt: Date|]
+[&lt;interface&gt;QuizAttemptAnswer|+id: number;+attemptId: number;+questionId: number;+selectedOptionId?: number;+isCorrect: boolean;+earnedPoints: number;+aiExplanation?: string;+question?: QuizQuestion;+selectedOption?: QuizOption|]
+[&lt;interface&gt;QuizAttempt|+id: number;+quizId: number;+userId: number;+totalScore: number;+maxScore: number;+correctCount: number;+wrongCount: number;+totalQuestions?: number;+percentage?: number;+submittedAt: Date;+quiz?: { id: number; title: string; courseId: number; course?: { id: number; title: string; level?: Level; teacherId?: number; }; };+user?: { id: number; fullName: string; email?: string; avatar?: string; };+answers?: QuizAttemptAnswer\[\]|]
+[&lt;interface&gt;JwtPayload|+id: number;+email: string;+role: Role;+fullName: string|]
+[&lt;interface&gt;AuthRequest|+user?: JwtPayload|]
+[Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;]&lt;:--[AuthRequest]
+[Course]  -  [Category]
+[Course]  - 0..* [Lesson]
+[Enrollment]  -  [Course]
+[Transaction]  -  [User]
+[Transaction]  -  [Course]
+[QuizQuestion]  - 0..* [QuizOption]
+[Quiz]  - 0..* [QuizQuestion]
+[QuizAttemptAnswer]  -  [QuizQuestion]
+[QuizAttemptAnswer]  -  [QuizOption]
+[QuizAttempt]  - 0..* [QuizAttemptAnswer]
+[AuthRequest]  -  [JwtPayload]
+[&lt;interface&gt;EnrollmentAccessStatus|+startDate: Date;+expiresAt: Date;+isExpired: boolean;+isLifetime: boolean;+daysRemaining: number|]</desc>
+<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+<g stroke="transparent" fill="transparent">
+<rect x="0.0" y="0.0" height="1856.0" width="2477.8" stroke="none"></rect>
+</g>
+<g transform="translate(54.25, 8)" fill="#33322E">
+<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+<text x="31.1" y="969.0" stroke="none">0..*</text>
+<path d="M670.8 154.1 L-46.25 270 L-46.25 520.5 L-46.25 520.5 L-46.25 771 L-46.25 771 L66.05100334448161 977 L66.1 977.0 " fill="none"></path>
+<text x="-6.4" y="1405.5" stroke="none">0..*</text>
+<path d="M670.8 155.5 L-6.25 270 L-6.25 520.5 L-6.25 520.5 L-6.25 771 L-6.25 771 L-6.25 1070 L-6.25 1070 L-6.25 1369 L-6.25 1369 L28.59607438016529 1413.5 L28.6 1413.5 " fill="none"></path>
+<text x="339.5" y="959.5" stroke="none">0..*</text>
+<path d="M670.8 160.6 L116.75 270 L116.75 520.5 L116.75 520.5 L116.75 771 L116.75 771 L374.5 967.4748247291268 L374.5 967.5 " fill="none"></path>
+<text x="220.4" y="1381.0" stroke="none">0..*</text>
+<path d="M670.8 167.7 L239.75 270 L239.75 520.5 L239.75 520.5 L239.75 771 L239.75 771 L239.75 1070 L239.75 1070 L239.75 1369 L239.75 1369 L255.4111570247934 1389 L255.4 1389.0 " fill="none"></path>
+<text x="369.0" y="379.0" stroke="none">0..*</text>
+<path d="M670.8 183.4 L404 270 L404 387 L404.0 387.0 " fill="none"></path>
+<text x="668.5" y="387.5" stroke="none">0..*</text>
+<path d="M723.8 250.0 L703.5 270 L703.5 395.5 L703.5 395.5 " fill="none"></path>
+<text x="951.5" y="783.0" stroke="none">0..*</text>
+<path d="M930.7 250.0 L943.5 270 L943.5 520.5 L943.5 520.5 L943.5 771 L943.5 771 L943.5 791 L943.5 791.0 " fill="none"></path>
+<text x="1093.0" y="1389.0" stroke="none">0..*</text>
+<path d="M1030.8 228.3 L1103.5 270 L1103.5 520.5 L1103.5 520.5 L1103.5 771 L1103.5 771 L1103.5 1070 L1103.5 1070 L1103.5 1369 L1103.5 1369 L1084.9876033057851 1397 L1085.0 1397.0 " fill="none"></path>
+<text x="1192.5" y="1623.0" stroke="none">0..*</text>
+<path d="M1030.8 201.0 L1194 270 L1194 520.5 L1194 520.5 L1194 771 L1194 771 L1194 1070 L1194 1070 L1194 1369 L1194 1369 L1194 1490 L1194 1490 L1194 1611 L1194 1611 L1184.5263157894738 1631 L1184.5 1631.0 " fill="none"></path>
+<text x="1380.0" y="282.0" stroke="none">0..*</text>
+<path d="M1030.8 175.1 L1372 270 L1372 290 L1372.0 290.0 " fill="none"></path>
+<text x="1473.6" y="961.0" stroke="none">0..*</text>
+<path d="M1030.8 162.3 L1550 270 L1550 520.5 L1550 520.5 L1550 771 L1550 771 L1465.5685618729096 969 L1465.6 969.0 " fill="none"></path>
+<text x="1697.0" y="428.0" stroke="none">0..*</text>
+<path d="M1030.8 156.1 L1689 270 L1689 436 L1689.0 436.0 " fill="none"></path>
+<g stroke-dasharray="6 6">
+<path d="M1913.5 154.3 L1913.5 270 L1913.5 484.5 L1913.5 484.5 " fill="none"></path>
+</g>
+<path d="M1918.8 154.3 L1913.5 154.3 L1908.2 154.3 L1913.5 141.0 Z"></path>
+<path d="M388.4 1292.5 L347 1369 L177 1448.5744680851064 L177.0 1448.6 " fill="none"></path>
+<text x="382.0" y="1459.4" stroke="none">0..*</text>
+<path d="M643.5 1220.5 L776.25 1369 L417 1467.402376910017 L417.0 1467.4 " fill="none"></path>
+<path d="M404.0 654.0 L404 771 L430.8645484949833 847.5 L430.9 847.5 " fill="none"></path>
+<path d="M638.8 645.5 L573.75 771 L199.75 1015.6958424507659 L199.8 1015.7 " fill="none"></path>
+<path d="M739.8 645.5 L776.25 771 L643.5 919.5210477081384 L643.5 919.5 " fill="none"></path>
+<text x="1062.0" y="1629.3" stroke="none">0..*</text>
+<path d="M1023.5 1583.0 L1023.5 1611 L1054 1637.340909090909 L1054.0 1637.3 " fill="none"></path>
+<text x="970.0" y="1389.0" stroke="none">0..*</text>
+<path d="M943.5 1349.0 L943.5 1369 L962.0123966942149 1397 L962.0 1397.0 " fill="none"></path>
+<path d="M1382.1 1171.0 L1303 1369 L1124.5 1446.2754919499105 L1124.5 1446.3 " fill="none"></path>
+<path d="M1436.0 1171.0 L1462.5 1369 L1462.5 1490 L1462.5 1490 L1462.5 1611 L1462.5 1611 L1235 1685.7602201257862 L1235.0 1685.8 " fill="none"></path>
+<text x="1413.4" y="961.0" stroke="none">0..*</text>
+<path d="M1372.0 751.0 L1372 771 L1405.4414715719063 969 L1405.4 969.0 " fill="none"></path>
+<path d="M1913.5 556.5 L1913.5 771 L1913.5 1009.5 L1913.5 1009.5 " fill="none"></path>
+<g data-name="MockStore">
+<g fill="#eee8d5" stroke="#33322E" data-name="MockStore">
+<rect x="670.8" y="0.0" height="250.0" width="360.0" data-name="MockStore"></rect>
+<path d="M670.8 32.0 L1030.8 32.0" fill="none" data-name="MockStore"></path>
+<path d="M670.8 242.0 L1030.8 242.0" fill="none" data-name="MockStore"></path>
+</g>
+<g transform="translate(670.75, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="MockStore" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="MockStore" data-compartment="0">
+<a id="server\db\prisma.ts.MockStore" xlink:href="server\db\prisma.ts"><text x="172.0" y="14.1" stroke="none" text-anchor="middle" data-name="MockStore" data-compartment="0">MockStore</text></a>
+
+</g>
+</g>
+<g transform="translate(670.75, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="MockStore" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="MockStore" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="MockStore" data-compartment="1">+users: User[]</text>
+<text x="0.0" y="30.3" stroke="none" data-name="MockStore" data-compartment="1">+categories: Category[]</text>
+<text x="0.0" y="46.5" stroke="none" data-name="MockStore" data-compartment="1">+courses: Course[]</text>
+<text x="0.0" y="62.7" stroke="none" data-name="MockStore" data-compartment="1">+lessons: Lesson[]</text>
+<text x="0.0" y="78.9" stroke="none" data-name="MockStore" data-compartment="1">+enrollments: Enrollment[]</text>
+<text x="0.0" y="95.1" stroke="none" data-name="MockStore" data-compartment="1">+transactions: Transaction[]</text>
+<text x="0.0" y="111.3" stroke="none" data-name="MockStore" data-compartment="1">+quizzes: Quiz[]</text>
+<text x="0.0" y="127.5" stroke="none" data-name="MockStore" data-compartment="1">+quizQuestions: QuizQuestion[]</text>
+<text x="0.0" y="143.7" stroke="none" data-name="MockStore" data-compartment="1">+quizOptions: QuizOption[]</text>
+<text x="0.0" y="159.9" stroke="none" data-name="MockStore" data-compartment="1">+quizAttempts: QuizAttempt[]</text>
+<text x="0.0" y="176.1" stroke="none" data-name="MockStore" data-compartment="1">+quizAttemptAnswers: QuizAttemptAnswer[]</text>
+<text x="0.0" y="192.3" stroke="none" data-name="MockStore" data-compartment="1">+lessonProgresses: LessonProgress[]</text>
+
+</g>
+</g>
+<g transform="translate(670.75, 242)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="MockStore" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="MockStore" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="User">
+<g fill="lightblue" stroke="#33322E" data-name="User">
+<rect x="33.8" y="977.0" height="186.0" width="166.0" data-name="User"></rect>
+<path d="M33.8 1009.0 L199.8 1009.0" fill="none" data-name="User"></path>
+<path d="M33.8 1155.0 L199.8 1155.0" fill="none" data-name="User"></path>
+</g>
+<g transform="translate(33.75, 977)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="User" data-compartment="0">
+<a id="server\types\index.ts.User" xlink:href="server\types\index.ts"><text x="75.0" y="14.1" stroke="none" text-anchor="middle" data-name="User" data-compartment="0">User</text></a>
+
+</g>
+</g>
+<g transform="translate(33.75, 1009)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="User" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="User" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="User" data-compartment="1">+email: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="User" data-compartment="1">+password?: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="User" data-compartment="1">+fullName: string</text>
+<text x="0.0" y="78.9" stroke="none" data-name="User" data-compartment="1">+avatar?: string</text>
+<text x="0.0" y="95.1" stroke="none" data-name="User" data-compartment="1">+role: Role</text>
+<text x="0.0" y="111.3" stroke="none" data-name="User" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="127.5" stroke="none" data-name="User" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(33.75, 1155)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="User" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Category">
+<g fill="lightblue" stroke="#33322E" data-name="Category">
+<rect x="0.0" y="1413.5" height="153.0" width="177.0" data-name="Category"></rect>
+<path d="M0.0 1445.5 L177.0 1445.5" fill="none" data-name="Category"></path>
+<path d="M0.0 1558.5 L177.0 1558.5" fill="none" data-name="Category"></path>
+</g>
+<g transform="translate(0, 1413.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Category" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Category" data-compartment="0">
+<a id="server\types\index.ts.Category" xlink:href="server\types\index.ts"><text x="80.5" y="14.1" stroke="none" text-anchor="middle" data-name="Category" data-compartment="0">Category</text></a>
+
+</g>
+</g>
+<g transform="translate(0, 1445.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Category" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Category" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="Category" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="Category" data-compartment="1">+name: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="Category" data-compartment="1">+slug: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="Category" data-compartment="1">+description?: string</text>
+<text x="0.0" y="78.9" stroke="none" data-name="Category" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="95.1" stroke="none" data-name="Category" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(0, 1558.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Category" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="Category" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Course">
+<g fill="lightblue" stroke="#33322E" data-name="Course">
+<rect x="374.5" y="847.5" height="445.0" width="269.0" data-name="Course"></rect>
+<path d="M374.5 879.5 L643.5 879.5" fill="none" data-name="Course"></path>
+<path d="M374.5 1284.5 L643.5 1284.5" fill="none" data-name="Course"></path>
+</g>
+<g transform="translate(374.5, 847.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Course" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Course" data-compartment="0">
+<a id="server\types\index.ts.Course" xlink:href="server\types\index.ts"><text x="126.5" y="14.1" stroke="none" text-anchor="middle" data-name="Course" data-compartment="0">Course</text></a>
+
+</g>
+</g>
+<g transform="translate(374.5, 879.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Course" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Course" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="Course" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="Course" data-compartment="1">+title: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="Course" data-compartment="1">+slug: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="Course" data-compartment="1">+description: string</text>
+<text x="0.0" y="78.9" stroke="none" data-name="Course" data-compartment="1">+price: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="Course" data-compartment="1">+duration: string</text>
+<text x="0.0" y="111.3" stroke="none" data-name="Course" data-compartment="1">+accessDurationDays?: number</text>
+<text x="0.0" y="127.5" stroke="none" data-name="Course" data-compartment="1">+level: Level</text>
+<text x="0.0" y="143.7" stroke="none" data-name="Course" data-compartment="1">+thumbnail: string</text>
+<text x="0.0" y="159.9" stroke="none" data-name="Course" data-compartment="1">+status: CourseStatus</text>
+<text x="0.0" y="176.1" stroke="none" data-name="Course" data-compartment="1">+categoryId: number</text>
+<text x="0.0" y="192.3" stroke="none" data-name="Course" data-compartment="1">+teacherId: number</text>
+<text x="0.0" y="208.5" stroke="none" data-name="Course" data-compartment="1">+category?: Category</text>
+<text x="0.0" y="224.7" stroke="none" data-name="Course" data-compartment="1">+teacher?: { id: number</text>
+<text x="0.0" y="240.9" stroke="none" data-name="Course" data-compartment="1">fullName: string</text>
+<text x="0.0" y="257.1" stroke="none" data-name="Course" data-compartment="1">avatar?: string</text>
+<text x="0.0" y="273.3" stroke="none" data-name="Course" data-compartment="1">email: string</text>
+<text x="0.0" y="289.5" stroke="none" data-name="Course" data-compartment="1">}</text>
+<text x="0.0" y="305.7" stroke="none" data-name="Course" data-compartment="1">+lessons?: Lesson[]</text>
+<text x="0.0" y="321.9" stroke="none" data-name="Course" data-compartment="1">+_count?: { lessons?: number</text>
+<text x="0.0" y="338.1" stroke="none" data-name="Course" data-compartment="1">enrollments?: number</text>
+<text x="0.0" y="354.3" stroke="none" data-name="Course" data-compartment="1">}</text>
+<text x="0.0" y="370.5" stroke="none" data-name="Course" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="386.7" stroke="none" data-name="Course" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(374.5, 1284.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Course" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="Course" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Lesson">
+<g fill="lightblue" stroke="#33322E" data-name="Lesson">
+<rect x="252.0" y="1389.0" height="202.0" width="165.0" data-name="Lesson"></rect>
+<path d="M252.0 1421.0 L417.0 1421.0" fill="none" data-name="Lesson"></path>
+<path d="M252.0 1583.0 L417.0 1583.0" fill="none" data-name="Lesson"></path>
+</g>
+<g transform="translate(252, 1389)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Lesson" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Lesson" data-compartment="0">
+<a id="server\types\index.ts.Lesson" xlink:href="server\types\index.ts"><text x="74.5" y="14.1" stroke="none" text-anchor="middle" data-name="Lesson" data-compartment="0">Lesson</text></a>
+
+</g>
+</g>
+<g transform="translate(252, 1421)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Lesson" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Lesson" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="Lesson" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="Lesson" data-compartment="1">+title: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="Lesson" data-compartment="1">+content: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="Lesson" data-compartment="1">+duration: string</text>
+<text x="0.0" y="78.9" stroke="none" data-name="Lesson" data-compartment="1">+videoUrl?: string</text>
+<text x="0.0" y="95.1" stroke="none" data-name="Lesson" data-compartment="1">+order: number</text>
+<text x="0.0" y="111.3" stroke="none" data-name="Lesson" data-compartment="1">+courseId: number</text>
+<text x="0.0" y="127.5" stroke="none" data-name="Lesson" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="143.7" stroke="none" data-name="Lesson" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(252, 1583)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Lesson" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="Lesson" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Enrollment">
+<g fill="lightblue" stroke="#33322E" data-name="Enrollment">
+<rect x="290.0" y="387.0" height="267.0" width="228.0" data-name="Enrollment"></rect>
+<path d="M290.0 419.0 L518.0 419.0" fill="none" data-name="Enrollment"></path>
+<path d="M290.0 646.0 L518.0 646.0" fill="none" data-name="Enrollment"></path>
+</g>
+<g transform="translate(290, 387)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Enrollment" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Enrollment" data-compartment="0">
+<a id="server\types\index.ts.Enrollment" xlink:href="server\types\index.ts"><text x="106.0" y="14.1" stroke="none" text-anchor="middle" data-name="Enrollment" data-compartment="0">Enrollment</text></a>
+
+</g>
+</g>
+<g transform="translate(290, 419)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Enrollment" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Enrollment" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="Enrollment" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="Enrollment" data-compartment="1">+userId: number</text>
+<text x="0.0" y="46.5" stroke="none" data-name="Enrollment" data-compartment="1">+courseId: number</text>
+<text x="0.0" y="62.7" stroke="none" data-name="Enrollment" data-compartment="1">+status: EnrollmentStatus</text>
+<text x="0.0" y="78.9" stroke="none" data-name="Enrollment" data-compartment="1">+progress: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="Enrollment" data-compartment="1">+startDate?: Date</text>
+<text x="0.0" y="111.3" stroke="none" data-name="Enrollment" data-compartment="1">+expiresAt?: Date</text>
+<text x="0.0" y="127.5" stroke="none" data-name="Enrollment" data-compartment="1">+isExpired?: boolean</text>
+<text x="0.0" y="143.7" stroke="none" data-name="Enrollment" data-compartment="1">+isLifetime?: boolean</text>
+<text x="0.0" y="159.9" stroke="none" data-name="Enrollment" data-compartment="1">+daysRemaining?: number</text>
+<text x="0.0" y="176.1" stroke="none" data-name="Enrollment" data-compartment="1">+course?: Course</text>
+<text x="0.0" y="192.3" stroke="none" data-name="Enrollment" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="208.5" stroke="none" data-name="Enrollment" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(290, 646)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Enrollment" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="Enrollment" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Transaction">
+<g fill="lightblue" stroke="#33322E" data-name="Transaction">
+<rect x="558.0" y="395.5" height="250.0" width="291.0" data-name="Transaction"></rect>
+<path d="M558.0 427.5 L849.0 427.5" fill="none" data-name="Transaction"></path>
+<path d="M558.0 637.5 L849.0 637.5" fill="none" data-name="Transaction"></path>
+</g>
+<g transform="translate(558, 395.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Transaction" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Transaction" data-compartment="0">
+<a id="server\types\index.ts.Transaction" xlink:href="server\types\index.ts"><text x="137.5" y="14.1" stroke="none" text-anchor="middle" data-name="Transaction" data-compartment="0">Transaction</text></a>
+
+</g>
+</g>
+<g transform="translate(558, 427.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Transaction" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Transaction" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="Transaction" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="Transaction" data-compartment="1">+code: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="Transaction" data-compartment="1">+userId: number</text>
+<text x="0.0" y="62.7" stroke="none" data-name="Transaction" data-compartment="1">+courseId: number</text>
+<text x="0.0" y="78.9" stroke="none" data-name="Transaction" data-compartment="1">+amount: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="Transaction" data-compartment="1">+paymentMethod: PaymentMethod</text>
+<text x="0.0" y="111.3" stroke="none" data-name="Transaction" data-compartment="1">+status: TransactionStatus</text>
+<text x="0.0" y="127.5" stroke="none" data-name="Transaction" data-compartment="1">+type?: TransactionType</text>
+<text x="0.0" y="143.7" stroke="none" data-name="Transaction" data-compartment="1">+user?: User</text>
+<text x="0.0" y="159.9" stroke="none" data-name="Transaction" data-compartment="1">+course?: Course</text>
+<text x="0.0" y="176.1" stroke="none" data-name="Transaction" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="192.3" stroke="none" data-name="Transaction" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(558, 637.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Transaction" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="Transaction" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Quiz">
+<g fill="lightblue" stroke="#33322E" data-name="Quiz">
+<rect x="823.5" y="791.0" height="558.0" width="240.0" data-name="Quiz"></rect>
+<path d="M823.5 823.0 L1063.5 823.0" fill="none" data-name="Quiz"></path>
+<path d="M823.5 1341.0 L1063.5 1341.0" fill="none" data-name="Quiz"></path>
+</g>
+<g transform="translate(823.5, 791)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Quiz" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Quiz" data-compartment="0">
+<a id="server\types\index.ts.Quiz" xlink:href="server\types\index.ts"><text x="112.0" y="14.1" stroke="none" text-anchor="middle" data-name="Quiz" data-compartment="0">Quiz</text></a>
+
+</g>
+</g>
+<g transform="translate(823.5, 823)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Quiz" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Quiz" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="Quiz" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="Quiz" data-compartment="1">+title: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="Quiz" data-compartment="1">+description?: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="Quiz" data-compartment="1">+status: QuizStatus</text>
+<text x="0.0" y="78.9" stroke="none" data-name="Quiz" data-compartment="1">+courseId: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="Quiz" data-compartment="1">+createdById: number</text>
+<text x="0.0" y="111.3" stroke="none" data-name="Quiz" data-compartment="1">+course?: { id: number</text>
+<text x="0.0" y="127.5" stroke="none" data-name="Quiz" data-compartment="1">title: string</text>
+<text x="0.0" y="143.7" stroke="none" data-name="Quiz" data-compartment="1">level?: Level</text>
+<text x="0.0" y="159.9" stroke="none" data-name="Quiz" data-compartment="1">teacherId?: number</text>
+<text x="0.0" y="176.1" stroke="none" data-name="Quiz" data-compartment="1">}</text>
+<text x="0.0" y="192.3" stroke="none" data-name="Quiz" data-compartment="1">+createdBy?: { id: number</text>
+<text x="0.0" y="208.5" stroke="none" data-name="Quiz" data-compartment="1">fullName: string</text>
+<text x="0.0" y="224.7" stroke="none" data-name="Quiz" data-compartment="1">email?: string</text>
+<text x="0.0" y="240.9" stroke="none" data-name="Quiz" data-compartment="1">}</text>
+<text x="0.0" y="257.1" stroke="none" data-name="Quiz" data-compartment="1">+questions?: QuizQuestion[]</text>
+<text x="0.0" y="273.3" stroke="none" data-name="Quiz" data-compartment="1">+questionsCount?: number</text>
+<text x="0.0" y="289.5" stroke="none" data-name="Quiz" data-compartment="1">+totalPoints?: number</text>
+<text x="0.0" y="305.7" stroke="none" data-name="Quiz" data-compartment="1">+myAttempt?: { id: number</text>
+<text x="0.0" y="321.9" stroke="none" data-name="Quiz" data-compartment="1">quizId: number</text>
+<text x="0.0" y="338.1" stroke="none" data-name="Quiz" data-compartment="1">userId: number</text>
+<text x="0.0" y="354.3" stroke="none" data-name="Quiz" data-compartment="1">totalScore: number</text>
+<text x="0.0" y="370.5" stroke="none" data-name="Quiz" data-compartment="1">maxScore: number</text>
+<text x="0.0" y="386.7" stroke="none" data-name="Quiz" data-compartment="1">correctCount: number</text>
+<text x="0.0" y="402.9" stroke="none" data-name="Quiz" data-compartment="1">wrongCount: number</text>
+<text x="0.0" y="419.1" stroke="none" data-name="Quiz" data-compartment="1">totalQuestions: number</text>
+<text x="0.0" y="435.3" stroke="none" data-name="Quiz" data-compartment="1">percentage: number</text>
+<text x="0.0" y="451.5" stroke="none" data-name="Quiz" data-compartment="1">submittedAt: Date</text>
+<text x="0.0" y="467.7" stroke="none" data-name="Quiz" data-compartment="1">}</text>
+<text x="0.0" y="483.9" stroke="none" data-name="Quiz" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="500.1" stroke="none" data-name="Quiz" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(823.5, 1341)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Quiz" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="Quiz" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="QuizQuestion">
+<g fill="lightblue" stroke="#33322E" data-name="QuizQuestion">
+<rect x="922.5" y="1397.0" height="186.0" width="202.0" data-name="QuizQuestion"></rect>
+<path d="M922.5 1429.0 L1124.5 1429.0" fill="none" data-name="QuizQuestion"></path>
+<path d="M922.5 1575.0 L1124.5 1575.0" fill="none" data-name="QuizQuestion"></path>
+</g>
+<g transform="translate(922.5, 1397)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizQuestion" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="QuizQuestion" data-compartment="0">
+<a id="server\types\index.ts.QuizQuestion" xlink:href="server\types\index.ts"><text x="93.0" y="14.1" stroke="none" text-anchor="middle" data-name="QuizQuestion" data-compartment="0">QuizQuestion</text></a>
+
+</g>
+</g>
+<g transform="translate(922.5, 1429)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizQuestion" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="QuizQuestion" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="QuizQuestion" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="QuizQuestion" data-compartment="1">+quizId: number</text>
+<text x="0.0" y="46.5" stroke="none" data-name="QuizQuestion" data-compartment="1">+questionText: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="QuizQuestion" data-compartment="1">+points: number</text>
+<text x="0.0" y="78.9" stroke="none" data-name="QuizQuestion" data-compartment="1">+order: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="QuizQuestion" data-compartment="1">+options?: QuizOption[]</text>
+<text x="0.0" y="111.3" stroke="none" data-name="QuizQuestion" data-compartment="1">+createdAt?: Date</text>
+<text x="0.0" y="127.5" stroke="none" data-name="QuizQuestion" data-compartment="1">+updatedAt?: Date</text>
+
+</g>
+</g>
+<g transform="translate(922.5, 1575)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizQuestion" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="QuizQuestion" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="QuizOption">
+<g fill="lightblue" stroke="#33322E" data-name="QuizOption">
+<rect x="1054.0" y="1631.0" height="169.0" width="181.0" data-name="QuizOption"></rect>
+<path d="M1054.0 1663.0 L1235.0 1663.0" fill="none" data-name="QuizOption"></path>
+<path d="M1054.0 1792.0 L1235.0 1792.0" fill="none" data-name="QuizOption"></path>
+</g>
+<g transform="translate(1054, 1631)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizOption" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="QuizOption" data-compartment="0">
+<a id="server\types\index.ts.QuizOption" xlink:href="server\types\index.ts"><text x="82.5" y="14.1" stroke="none" text-anchor="middle" data-name="QuizOption" data-compartment="0">QuizOption</text></a>
+
+</g>
+</g>
+<g transform="translate(1054, 1663)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizOption" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="QuizOption" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="QuizOption" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="QuizOption" data-compartment="1">+questionId: number</text>
+<text x="0.0" y="46.5" stroke="none" data-name="QuizOption" data-compartment="1">+optionText: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="QuizOption" data-compartment="1">+isCorrect?: boolean</text>
+<text x="0.0" y="78.9" stroke="none" data-name="QuizOption" data-compartment="1">+order: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="QuizOption" data-compartment="1">+createdAt?: Date</text>
+<text x="0.0" y="111.3" stroke="none" data-name="QuizOption" data-compartment="1">+updatedAt?: Date</text>
+
+</g>
+</g>
+<g transform="translate(1054, 1792)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizOption" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="QuizOption" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="QuizAttempt">
+<g fill="lightblue" stroke="#33322E" data-name="QuizAttempt">
+<rect x="1234.0" y="290.0" height="461.0" width="276.0" data-name="QuizAttempt"></rect>
+<path d="M1234.0 322.0 L1510.0 322.0" fill="none" data-name="QuizAttempt"></path>
+<path d="M1234.0 743.0 L1510.0 743.0" fill="none" data-name="QuizAttempt"></path>
+</g>
+<g transform="translate(1234, 290)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizAttempt" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="QuizAttempt" data-compartment="0">
+<a id="server\types\index.ts.QuizAttempt" xlink:href="server\types\index.ts"><text x="130.0" y="14.1" stroke="none" text-anchor="middle" data-name="QuizAttempt" data-compartment="0">QuizAttempt</text></a>
+
+</g>
+</g>
+<g transform="translate(1234, 322)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizAttempt" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="QuizAttempt" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="QuizAttempt" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="QuizAttempt" data-compartment="1">+quizId: number</text>
+<text x="0.0" y="46.5" stroke="none" data-name="QuizAttempt" data-compartment="1">+userId: number</text>
+<text x="0.0" y="62.7" stroke="none" data-name="QuizAttempt" data-compartment="1">+totalScore: number</text>
+<text x="0.0" y="78.9" stroke="none" data-name="QuizAttempt" data-compartment="1">+maxScore: number</text>
+<text x="0.0" y="95.1" stroke="none" data-name="QuizAttempt" data-compartment="1">+correctCount: number</text>
+<text x="0.0" y="111.3" stroke="none" data-name="QuizAttempt" data-compartment="1">+wrongCount: number</text>
+<text x="0.0" y="127.5" stroke="none" data-name="QuizAttempt" data-compartment="1">+totalQuestions?: number</text>
+<text x="0.0" y="143.7" stroke="none" data-name="QuizAttempt" data-compartment="1">+percentage?: number</text>
+<text x="0.0" y="159.9" stroke="none" data-name="QuizAttempt" data-compartment="1">+submittedAt: Date</text>
+<text x="0.0" y="176.1" stroke="none" data-name="QuizAttempt" data-compartment="1">+quiz?: { id: number</text>
+<text x="0.0" y="192.3" stroke="none" data-name="QuizAttempt" data-compartment="1">title: string</text>
+<text x="0.0" y="208.5" stroke="none" data-name="QuizAttempt" data-compartment="1">courseId: number</text>
+<text x="0.0" y="224.7" stroke="none" data-name="QuizAttempt" data-compartment="1">course?: { id: number</text>
+<text x="0.0" y="240.9" stroke="none" data-name="QuizAttempt" data-compartment="1">title: string</text>
+<text x="0.0" y="257.1" stroke="none" data-name="QuizAttempt" data-compartment="1">level?: Level</text>
+<text x="0.0" y="273.3" stroke="none" data-name="QuizAttempt" data-compartment="1">teacherId?: number</text>
+<text x="0.0" y="289.5" stroke="none" data-name="QuizAttempt" data-compartment="1">}</text>
+<text x="0.0" y="305.7" stroke="none" data-name="QuizAttempt" data-compartment="1">}</text>
+<text x="0.0" y="321.9" stroke="none" data-name="QuizAttempt" data-compartment="1">+user?: { id: number</text>
+<text x="0.0" y="338.1" stroke="none" data-name="QuizAttempt" data-compartment="1">fullName: string</text>
+<text x="0.0" y="354.3" stroke="none" data-name="QuizAttempt" data-compartment="1">email?: string</text>
+<text x="0.0" y="370.5" stroke="none" data-name="QuizAttempt" data-compartment="1">avatar?: string</text>
+<text x="0.0" y="386.7" stroke="none" data-name="QuizAttempt" data-compartment="1">}</text>
+<text x="0.0" y="402.9" stroke="none" data-name="QuizAttempt" data-compartment="1">+answers?: QuizAttemptAnswer[]</text>
+
+</g>
+</g>
+<g transform="translate(1234, 743)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizAttempt" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="QuizAttempt" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="QuizAttemptAnswer">
+<g fill="lightblue" stroke="#33322E" data-name="QuizAttemptAnswer">
+<rect x="1296.0" y="969.0" height="202.0" width="253.0" data-name="QuizAttemptAnswer"></rect>
+<path d="M1296.0 1001.0 L1549.0 1001.0" fill="none" data-name="QuizAttemptAnswer"></path>
+<path d="M1296.0 1163.0 L1549.0 1163.0" fill="none" data-name="QuizAttemptAnswer"></path>
+</g>
+<g transform="translate(1296, 969)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizAttemptAnswer" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="QuizAttemptAnswer" data-compartment="0">
+<a id="server\types\index.ts.QuizAttemptAnswer" xlink:href="server\types\index.ts"><text x="118.5" y="14.1" stroke="none" text-anchor="middle" data-name="QuizAttemptAnswer" data-compartment="0">QuizAttemptAnswer</text></a>
+
+</g>
+</g>
+<g transform="translate(1296, 1001)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizAttemptAnswer" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="QuizAttemptAnswer" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+attemptId: number</text>
+<text x="0.0" y="46.5" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+questionId: number</text>
+<text x="0.0" y="62.7" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+selectedOptionId?: number</text>
+<text x="0.0" y="78.9" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+isCorrect: boolean</text>
+<text x="0.0" y="95.1" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+earnedPoints: number</text>
+<text x="0.0" y="111.3" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+aiExplanation?: string</text>
+<text x="0.0" y="127.5" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+question?: QuizQuestion</text>
+<text x="0.0" y="143.7" stroke="none" data-name="QuizAttemptAnswer" data-compartment="1">+selectedOption?: QuizOption</text>
+
+</g>
+</g>
+<g transform="translate(1296, 1163)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="QuizAttemptAnswer" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="QuizAttemptAnswer" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="LessonProgress">
+<g fill="lightblue" stroke="#33322E" data-name="LessonProgress">
+<rect x="1590.0" y="436.0" height="169.0" width="198.0" data-name="LessonProgress"></rect>
+<path d="M1590.0 468.0 L1788.0 468.0" fill="none" data-name="LessonProgress"></path>
+<path d="M1590.0 597.0 L1788.0 597.0" fill="none" data-name="LessonProgress"></path>
+</g>
+<g transform="translate(1590, 436)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="LessonProgress" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="LessonProgress" data-compartment="0">
+<a id="server\types\index.ts.LessonProgress" xlink:href="server\types\index.ts"><text x="91.0" y="14.1" stroke="none" text-anchor="middle" data-name="LessonProgress" data-compartment="0">LessonProgress</text></a>
+
+</g>
+</g>
+<g transform="translate(1590, 468)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="LessonProgress" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="LessonProgress" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="LessonProgress" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="LessonProgress" data-compartment="1">+userId: number</text>
+<text x="0.0" y="46.5" stroke="none" data-name="LessonProgress" data-compartment="1">+lessonId: number</text>
+<text x="0.0" y="62.7" stroke="none" data-name="LessonProgress" data-compartment="1">+isCompleted: boolean</text>
+<text x="0.0" y="78.9" stroke="none" data-name="LessonProgress" data-compartment="1">+completedAt?: Date</text>
+<text x="0.0" y="95.1" stroke="none" data-name="LessonProgress" data-compartment="1">+createdAt: Date</text>
+<text x="0.0" y="111.3" stroke="none" data-name="LessonProgress" data-compartment="1">+updatedAt: Date</text>
+
+</g>
+</g>
+<g transform="translate(1590, 597)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="LessonProgress" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="LessonProgress" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="ExplainWrongQuizAnswerInput">
+<g fill="lightblue" stroke="#33322E" data-name="ExplainWrongQuizAnswerInput">
+<rect x="1409.5" y="40.5" height="169.0" width="260.0" data-name="ExplainWrongQuizAnswerInput"></rect>
+<path d="M1409.5 72.5 L1669.5 72.5" fill="none" data-name="ExplainWrongQuizAnswerInput"></path>
+<path d="M1409.5 201.5 L1669.5 201.5" fill="none" data-name="ExplainWrongQuizAnswerInput"></path>
+</g>
+<g transform="translate(1409.5, 40.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ExplainWrongQuizAnswerInput" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="ExplainWrongQuizAnswerInput" data-compartment="0">
+<a id="server\services\aiService.ts.ExplainWrongQuizAnswerInput" xlink:href="server\services\aiService.ts"><text x="122.0" y="14.1" stroke="none" text-anchor="middle" data-name="ExplainWrongQuizAnswerInput" data-compartment="0">ExplainWrongQuizAnswerInput</text></a>
+
+</g>
+</g>
+<g transform="translate(1409.5, 72.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">+quizTitle?: string</text>
+<text x="0.0" y="30.3" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">+questionText: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">+options: { optionText: string</text>
+<text x="0.0" y="62.7" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">isCorrect: boolean</text>
+<text x="0.0" y="78.9" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">}[]</text>
+<text x="0.0" y="95.1" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">+selectedOptionText: string</text>
+<text x="0.0" y="111.3" stroke="none" data-name="ExplainWrongQuizAnswerInput" data-compartment="1">+correctOptionText: string</text>
+
+</g>
+</g>
+<g transform="translate(1409.5, 201.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="ExplainWrongQuizAnswerInput" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="ExplainWrongQuizAnswerInput" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="JwtPayload">
+<g fill="lightblue" stroke="#33322E" data-name="JwtPayload">
+<rect x="1839.0" y="1009.5" height="121.0" width="149.0" data-name="JwtPayload"></rect>
+<path d="M1839.0 1041.5 L1988.0 1041.5" fill="none" data-name="JwtPayload"></path>
+<path d="M1839.0 1122.5 L1988.0 1122.5" fill="none" data-name="JwtPayload"></path>
+</g>
+<g transform="translate(1839, 1009.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="JwtPayload" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="JwtPayload" data-compartment="0">
+<a id="server\types\index.ts.JwtPayload" xlink:href="server\types\index.ts"><text x="66.5" y="14.1" stroke="none" text-anchor="middle" data-name="JwtPayload" data-compartment="0">JwtPayload</text></a>
+
+</g>
+</g>
+<g transform="translate(1839, 1041.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="JwtPayload" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="JwtPayload" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="JwtPayload" data-compartment="1">+id: number</text>
+<text x="0.0" y="30.3" stroke="none" data-name="JwtPayload" data-compartment="1">+email: string</text>
+<text x="0.0" y="46.5" stroke="none" data-name="JwtPayload" data-compartment="1">+role: Role</text>
+<text x="0.0" y="62.7" stroke="none" data-name="JwtPayload" data-compartment="1">+fullName: string</text>
+
+</g>
+</g>
+<g transform="translate(1839, 1122.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="JwtPayload" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="JwtPayload" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="AuthRequest">
+<g fill="lightblue" stroke="#33322E" data-name="AuthRequest">
+<rect x="1828.0" y="484.5" height="72.0" width="171.0" data-name="AuthRequest"></rect>
+<path d="M1828.0 516.5 L1999.0 516.5" fill="none" data-name="AuthRequest"></path>
+<path d="M1828.0 548.5 L1999.0 548.5" fill="none" data-name="AuthRequest"></path>
+</g>
+<g transform="translate(1828, 484.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="AuthRequest" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="AuthRequest" data-compartment="0">
+<a id="server\types\index.ts.AuthRequest" xlink:href="server\types\index.ts"><text x="77.5" y="14.1" stroke="none" text-anchor="middle" data-name="AuthRequest" data-compartment="0">AuthRequest</text></a>
+
+</g>
+</g>
+<g transform="translate(1828, 516.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="AuthRequest" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="AuthRequest" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="AuthRequest" data-compartment="1">+user?: JwtPayload</text>
+
+</g>
+</g>
+<g transform="translate(1828, 548.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="AuthRequest" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="AuthRequest" data-compartment="2">
+
+</g>
+</g>
+</g>
+<g data-name="Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;">
+<g fill="#eee8d5" stroke="#33322E" data-name="Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;">
+<rect x="1709.5" y="109.0" height="32.0" width="408.0" data-name="Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;"></rect>
+</g>
+<g transform="translate(1709.5, 109)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;" data-compartment="0">
+<text x="196.0" y="14.1" stroke="none" text-anchor="middle" data-name="Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;" data-compartment="0">Request&lt;P,ResBody,ReqBody,ReqQuery,Locals&gt;</text>
+
+</g>
+</g>
+</g>
+<g data-name="EnrollmentAccessStatus">
+<g fill="lightblue" stroke="#33322E" data-name="EnrollmentAccessStatus">
+<rect x="2157.5" y="56.5" height="137.0" width="218.0" data-name="EnrollmentAccessStatus"></rect>
+<path d="M2157.5 88.5 L2375.5 88.5" fill="none" data-name="EnrollmentAccessStatus"></path>
+<path d="M2157.5 185.5 L2375.5 185.5" fill="none" data-name="EnrollmentAccessStatus"></path>
+</g>
+<g transform="translate(2157.5, 56.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="EnrollmentAccessStatus" data-compartment="0">
+<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="EnrollmentAccessStatus" data-compartment="0">
+<a id="server\utils\accessDuration.ts.EnrollmentAccessStatus" xlink:href="server\utils\accessDuration.ts"><text x="101.0" y="14.1" stroke="none" text-anchor="middle" data-name="EnrollmentAccessStatus" data-compartment="0">EnrollmentAccessStatus</text></a>
+
+</g>
+</g>
+<g transform="translate(2157.5, 88.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="EnrollmentAccessStatus" data-compartment="1">
+<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="EnrollmentAccessStatus" data-compartment="1">
+<text x="0.0" y="14.1" stroke="none" data-name="EnrollmentAccessStatus" data-compartment="1">+startDate: Date</text>
+<text x="0.0" y="30.3" stroke="none" data-name="EnrollmentAccessStatus" data-compartment="1">+expiresAt: Date</text>
+<text x="0.0" y="46.5" stroke="none" data-name="EnrollmentAccessStatus" data-compartment="1">+isExpired: boolean</text>
+<text x="0.0" y="62.7" stroke="none" data-name="EnrollmentAccessStatus" data-compartment="1">+isLifetime: boolean</text>
+<text x="0.0" y="78.9" stroke="none" data-name="EnrollmentAccessStatus" data-compartment="1">+daysRemaining: number</text>
+
+</g>
+</g>
+<g transform="translate(2157.5, 185.5)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="EnrollmentAccessStatus" data-compartment="2">
+<g transform="translate(8, 8)" fill="#33322E" data-name="EnrollmentAccessStatus" data-compartment="2">
+
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
